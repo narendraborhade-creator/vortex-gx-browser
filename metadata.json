@@ -1,0 +1,6 @@
+{
+  "name": "Vortex GX Browser",
+  "description": "High-tech desktop web browser with switchable Google and DuckDuckGo search engines, Private Window mode, built-in VPN, workspaces, and live web browsing.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

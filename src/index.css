@@ -1,0 +1,69 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Outfit', system-ui, -apple-system, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    --gx-accent: #FA1E4E;
+    --gx-accent-rgb: 250, 30, 78;
+    --gx-accent-text: #FFFFFF;
+    --gx-accent-soft: rgba(250, 30, 78, 0.14);
+    --gx-accent-border: rgba(250, 30, 78, 0.45);
+    --gx-accent-glow: 0 0 19px rgba(250, 30, 78, 0.23);
+    --gx-accent-soft-glow: 0 0 11px rgba(250, 30, 78, 0.13);
+    --gx-bg-canvas: #0B0C10;
+    --gx-bg-rail: #0D0E12;
+    --gx-bg-surface: #131418;
+    --gx-bg-elevated: #1A1B1F;
+    --gx-bg-input: #08090D;
+    --gx-border: rgba(250, 30, 78, 0.16);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--gx-bg-canvas);
+    color: #F4F4F5;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+/* Custom thin browser scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle horizontal tab strip scrollbar hide */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

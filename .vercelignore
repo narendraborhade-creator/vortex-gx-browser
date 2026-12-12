@@ -1,0 +1,19 @@
+# Android native wrapper & prebuilt APKs
+android/
+*.apk
+scripts/
+
+# Local environment & generated caches
+.env
+.env.local
+.env.*.local
+node_modules/
+dist/
+coverage/
+.vercel/
+
+# Documentation & local test files not needed in deployment
+firestore.rules.test.ts
+security_spec.md
+src/**/*.test.ts
+src/**/*.test.tsx

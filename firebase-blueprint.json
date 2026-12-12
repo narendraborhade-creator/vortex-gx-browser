@@ -1,0 +1,236 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Browser profile preferences and private account metadata for a signed-in user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the profile owner."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Display name shown in the browser profile switcher."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 254,
+          "description": "Verified account email address."
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 512,
+          "description": "Optional avatar image URL."
+        },
+        "searchEngine": {
+          "type": "string",
+          "enum": ["google", "duckduckgo"],
+          "description": "Default search engine preference."
+        },
+        "accentTheme": {
+          "type": "string",
+          "enum": ["crimson", "violet", "cyan", "emerald", "amber"],
+          "description": "Selected GX accent theme."
+        },
+        "customAccentHex": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 7,
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "description": "Optional custom RGB accent hex color."
+        },
+        "customBgHex": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 7,
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "description": "Optional custom dark background base shade hex color."
+        },
+        "glowIntensity": {
+          "type": "integer",
+          "description": "Optional RGB accent glow intensity from 0 to 100."
+        },
+        "bgDepth": {
+          "type": "integer",
+          "description": "Optional dark background depth from 0 to 100."
+        },
+        "showBookmarksBar": {
+          "type": "boolean",
+          "description": "Whether the bookmarks bar is visible."
+        },
+        "showWallpaper": {
+          "type": "boolean",
+          "description": "Whether the Start Page architectural wallpaper is enabled."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was first created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when preferences were last updated."
+        }
+      },
+      "required": [
+        "ownerId",
+        "displayName",
+        "email",
+        "searchEngine",
+        "accentTheme",
+        "showBookmarksBar",
+        "showWallpaper",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Bookmark": {
+      "title": "Bookmark",
+      "description": "A user-saved webpage bookmark synced to the browser.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of the bookmark owner."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "Bookmark display title."
+        },
+        "url": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 2048,
+          "pattern": "^https?://.+",
+          "description": "Bookmark HTTP/HTTPS target URL."
+        },
+        "folder": {
+          "type": "string",
+          "enum": ["Bookmarks Bar", "Work", "Reading List"],
+          "description": "Bookmark folder category."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the bookmark was created."
+        }
+      },
+      "required": ["ownerId", "title", "url", "folder", "createdAt"]
+    },
+    "SpeedDialShortcut": {
+      "title": "SpeedDialShortcut",
+      "description": "A user-pinned Speed Dial shortcut tile on the Start Page.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of the shortcut owner."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Shortcut tile label."
+        },
+        "url": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 2048,
+          "pattern": "^https?://.+",
+          "description": "Target HTTP/HTTPS URL."
+        },
+        "shortCode": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4,
+          "description": "Short monogram shown inside the tile."
+        },
+        "accent": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 16,
+          "pattern": "^#[0-9a-fA-F]{3,8}$",
+          "description": "Hex color for the tile monogram."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the shortcut was created."
+        }
+      },
+      "required": ["ownerId", "title", "url", "shortCode", "accent", "createdAt"]
+    },
+    "HistoryRecord": {
+      "title": "HistoryRecord",
+      "description": "A normal-window browsing history record synced to the user's account.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of the history record owner."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240,
+          "description": "Visited page or search title."
+        },
+        "url": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048,
+          "description": "Visited page URL or internal search URI."
+        },
+        "engine": {
+          "type": "string",
+          "enum": ["google", "duckduckgo"],
+          "description": "Optional search engine used if this entry was a search."
+        },
+        "visitedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the visit."
+        }
+      },
+      "required": ["ownerId", "title", "url", "visitedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-only browser profile settings and account metadata."
+    },
+    "/users/{userId}/bookmarks/{bookmarkId}": {
+      "schema": { "$ref": "#/entities/Bookmark" },
+      "description": "Owner-only synced browser bookmarks."
+    },
+    "/users/{userId}/shortcuts/{shortcutId}": {
+      "schema": { "$ref": "#/entities/SpeedDialShortcut" },
+      "description": "Owner-only synced Start Page Speed Dial tiles."
+    },
+    "/users/{userId}/history/{historyId}": {
+      "schema": { "$ref": "#/entities/HistoryRecord" },
+      "description": "Owner-only normal-window browsing history (never written in Private Window)."
+    }
+  }
+}
